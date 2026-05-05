@@ -164,6 +164,9 @@ a {
 
 .card-body {
   padding: 16px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
 }
 
 .product-card {
@@ -205,6 +208,7 @@ a {
 
 .muted {
   color: #6b7280;
+  margin-bottom: auto;
 }
 
 .card-footer,
@@ -278,6 +282,21 @@ a {
   height: 96px;
   object-fit: cover;
   border-radius: 10px;
+}
+
+.stock-line,
+.preorder-line {
+  margin: 4px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.stock-line {
+  color: #166534;
+}
+
+.preorder-line {
+  color: #b45309;
 }
 
 .total-box {

@@ -1,7 +1,21 @@
 import { useCart } from '../store/cartStore'
 
 export const CartPage = () => {
-  const { items, totalPrice, addToCart, decreaseQuantity, removeFromCart, clearCart } = useCart()
+  const { items, totalPrice, addToCart, addToCartPreorder, decreaseQuantity, removeFromCart, clearCart } = useCart()
+
+  const handleIncrease = (item: (typeof items)[number]) => {
+    const status = addToCart(item)
+
+    if (status === 'preorder') {
+      const shouldAddPreorder = confirm(
+        'Товар в наличии закончился. Добавить следующую модель под заказ?'
+      )
+
+      if (shouldAddPreorder) {
+        addToCartPreorder(item)
+      }
+    }
+  }
 
   if (items.length === 0) {
     return (
@@ -25,28 +39,37 @@ export const CartPage = () => {
       </div>
 
       <div className="cart-list">
-        {items.map((item) => (
-          <article className="card cart-item" key={item._id}>
-            <img src={item.image} alt={item.title} className="cart-image" />
-            <div>
-              <h3>{item.title}</h3>
-              <p className="muted">${item.price} за шт.</p>
-            </div>
-            <div className="quantity-actions">
-              <button className="button secondary" onClick={() => decreaseQuantity(item._id)}>
-                -
+        {items.map((item) => {
+          const inStockQuantity = Math.min(item.quantity, item.inStock)
+          const preorderQuantity = Math.max(item.quantity - item.inStock, 0)
+
+          return (
+            <article className="card cart-item" key={item._id}>
+              <img src={item.image} alt={item.title} className="cart-image" />
+              <div>
+                <h3>{item.title}</h3>
+                <p className="muted">${item.price} за шт.</p>
+                <p className="stock-line">В наличии: {inStockQuantity} шт.</p>
+                {preorderQuantity > 0 && (
+                  <p className="preorder-line">Под заказ: {preorderQuantity} шт.</p>
+                )}
+              </div>
+              <div className="quantity-actions">
+                <button className="button secondary" onClick={() => decreaseQuantity(item._id)}>
+                  -
+                </button>
+                <span>{item.quantity}</span>
+                <button className="button secondary" onClick={() => handleIncrease(item)}>
+                  +
+                </button>
+              </div>
+              <strong>${item.price * item.quantity}</strong>
+              <button className="button danger" onClick={() => removeFromCart(item._id)}>
+                Удалить
               </button>
-              <span>{item.quantity}</span>
-              <button className="button secondary" onClick={() => addToCart(item)}>
-                +
-              </button>
-            </div>
-            <strong>${item.price * item.quantity}</strong>
-            <button className="button danger" onClick={() => removeFromCart(item._id)}>
-              Удалить
-            </button>
-          </article>
-        ))}
+            </article>
+          )
+        })}
       </div>
 
       <div className="card total-box">

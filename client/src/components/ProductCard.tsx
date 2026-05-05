@@ -7,7 +7,21 @@ type ProductCardProps = {
 }
 
 export const ProductCard = ({ product }: ProductCardProps) => {
-  const { addToCart } = useCart()
+  const { addToCart, addToCartPreorder } = useCart()
+
+  const handleAddToCart = () => {
+    const status = addToCart(product)
+
+    if (status === 'preorder') {
+      const shouldAddPreorder = confirm(
+        'Товар в наличии закончился. Добавить следующую модель под заказ?'
+      )
+
+      if (shouldAddPreorder) {
+        addToCartPreorder(product)
+      }
+    }
+  }
 
   return (
     <article className="card product-card">
@@ -24,7 +38,7 @@ export const ProductCard = ({ product }: ProductCardProps) => {
           <Link to={`/products/${product._id}`} className="button secondary">
             Смотреть
           </Link>
-          <button className="button" onClick={() => addToCart(product)}>
+          <button className="button" onClick={handleAddToCart}>
             В корзину
           </button>
         </div>
