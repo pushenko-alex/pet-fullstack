@@ -1,0 +1,1 @@
+{"root":["./src/App.tsx","./src/main.tsx","./src/api/products.ts","./src/components/ProductCard.tsx","./src/pages/CartPage.tsx","./src/pages/HomePage.tsx","./src/pages/ProductPage.tsx","./src/store/cartStore.ts","./src/types/product.ts"],"errors":true,"version":"5.9.3"}
